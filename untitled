@@ -1,0 +1,232 @@
+APIs structrure document for my Project
+Api For Registering User.
+Method - POST
+Params -
+{
+  "name": "string",
+  "email": "string",
+  "password": "string",
+  "address": "string"
+}
+Response - 
+{
+  "msg": "User registered successfully.",
+  "token": "jwt_token",
+  "user": {
+    "name": "string",
+    "email": "string",
+    "address": "string"
+  }
+}
+ 2. API for login User.
+Method - POST
+Parms -
+{
+  "email": "string",
+  "password": "string"
+}
+Response - 
+{
+  "msg": "User registered successfully.",
+  "token": "jwt_token",
+  "user": {
+    "name": "string",
+    "email": "string",
+    "address": "string"
+  }
+}
+3.products API type- get
+API name -getallproduct
+Respose -
+[
+  {
+    "id": "integer",
+    "name": "string",
+    "description": "string",
+    "price": "float",
+    "category_id": "integer"
+  }
+]
+
+
+4 name - create product api
+Type - POST
+Params - 
+{
+  "name": "string",
+  "description": "string",
+  "price": "float",
+  "category_id": "integer"
+}
+Response - 
+{
+  "msg": "Product created successfully.",
+  "product": {
+    "id": "integer",
+    "name": "string",
+    "description": "string",
+    "price": "float",
+    "category_id": "integer"
+  }
+}
+
+
+Name - createorder api
+Type- post
+Params - 
+{
+  "user_id": "integer",
+  "total_amount": "float",
+  "status": "string"
+}
+
+
+Response - {
+  "msg": "Order created successfully.",
+  "order": {
+    "id": "integer",
+    "user_id": "integer",
+    "total_amount": "float",
+    "status": "string"
+  }
+}
+
+Name - getcategory api
+Type - get
+Params 
+- category_id: (Optional) Integer, ID of the category.
+
+
+ Response -{
+  "msg": "Data retrieved successfully.",
+  "token": "jwt_token",
+  "user_data": {
+    "product_id":"string",
+    "product_name":"string",
+    "name": "string",
+    "description": "string"
+  }
+}
+
+
+Name - create category 
+Type - post 
+Params - {
+  "category_name": "string",
+  "description": "string"
+}
+
+
+response-{
+  "msg": "Data insert successfully.",
+  "token": "jwt_token",
+  "user_data": {
+    "id": "integer",
+    "name": "string",
+    "description": "string"
+  }
+}
+
+
+Name- order details
+Type -post
+Params- 
+{
+  "order_id": "integer",
+  "product_id": "integer",
+  "quantity": "integer",
+  "price": "float"
+}
+
+
+Response -
+{
+  "msg": "Order detail created successfully.",
+  "order_detail": {
+    "order_id": "integer",
+    "product_id": "integer",
+    "quantity": "integer",
+    "price": "float"
+  }
+}
+
+
+Name -get address by id 
+Type - get
+Params -: Integer, ID of the user.
+
+
+Response - [
+  {
+    "id": "integer",
+    "user_id": "integer",
+    "address": "string",
+    "city": "string",
+    "state": "string",
+    "zip_code": "string"
+  }
+]
+
+
+Name - create address
+Type- post 
+Params -{
+  "user_id": "integer",
+  "address_line_1": "string",
+  "address_line_2": "string",
+  "city": "string",
+  "state": "string",
+  "country":"strnig",
+  "postal_code": "string"
+}
+
+
+Response - 
+{
+  "msg": "Address created successfully.",
+  "address": {
+    "id": "integer",
+    "user_id": "integer",
+    "address_line_1": "string",
+    "address_line_2": "string",
+    "city": "string",
+    "country":"string",
+    "state": "string",
+    "postal_code": "string"
+  }
+}
+
+11. Add to Cart API
+Method: POST
+
+params:
+{
+    "user_id": "integer",
+    "product_id": "integer",
+    "quantity": "integer"
+  }
+
+  response:
+  {
+    "msg": "Item added to cart successfully.",
+    "cart_item": {
+      "user_id": "integer",
+      "product_id": "integer",
+      "quantity": "integer"
+    }
+  }
+
+  12. Get Items API
+Method: GET
+params{"user_id"}
+Response:[
+    {
+      "id": "integer",
+      "product_name": "string",
+      "description": "string",
+      "price": "float",
+      "category_id": "integer",
+      "description":"string"
+    }
+  ]
+  
